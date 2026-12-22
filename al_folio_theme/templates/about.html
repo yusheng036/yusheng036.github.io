@@ -6,110 +6,52 @@
 
 {% block content %}
       <div class="post">
-        <header class="post-header">
-          <div class="desktop">
-            <h1 class="post-title animated-profile-title font-weight-bold">
-              {% if SITE.title is none -%}<span class="font-weight-bold">{{ SITE.first_name }}</span>&nbsp;{%- if SITE.middle_name -%}
-                  {{- SITE.middle_name -}}&nbsp;
-                {%- endif -%}
-              {{ SITE.last_name }}{%- else -%}{{ SITE.title }}{%- endif %}
-            </h1>
-            <p class="desc">{{ page.subtitle }}</p>
-          </div>
-        </header>
         <article>
-          {% if page.profile -%}
-          <div class="desktop">
-            <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-              {%- if page.profile.image %}
-                {%- set profile_image_path = page.profile.image  -%}
-
-                {% if page.profile.image_circular %}
-                  {%- set profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-                {% else %}
-                  {%- set profile_image_class = "img-fluid z-depth-1 rounded" -%}
-                {% endif %}
-                {{ figure(profile_image_path, class=profile_image_class, alt=page.profile.image, cache_bust=True)}}
-              {% endif -%}
-              <div class="d-flex justify-content-center">
-              {%- include '_includes/social.html' %}
-              </div>
-              {% if page.profile.address %}
-                <div class="address">
-                {{ page.profile.address }}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-
-          <div class="mobile">
-            <div class="container">
-            <div class="row">
-            <div class="col-3">
-            </div>
-            <div class="col">
-              <div class="profile">
-                {%- if page.profile.image %}
-                  {%- set profile_image_path = page.profile.image  -%}
-
-                  {% if page.profile.image_circular %}
-                    {%- set profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-                  {% else %}
-                    {%- set profile_image_class = "img-fluid z-depth-1 rounded" -%}
-                  {% endif %}
-                  {{ figure(profile_image_path, class=profile_image_class, alt=page.profile.image, cache_bust=True)}}
-                {% endif -%}
+          <div class="about-intro">
+            <div class="about-copy">
+              {{ page.content }}
+              <div class="about-social">
+                {% if SITE.github_username %}<a href="https://github.com/{{ SITE.github_username }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>{% endif %}
+                {% if SITE.linkedin_username %}<a href="https://www.linkedin.com/in/{{ SITE.linkedin_username }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>{% endif %}
+                {% if SITE.orcid_id %}<a href="https://orcid.org/{{ SITE.orcid_id }}"><i class="fab fa-orcid" aria-hidden="true"></i>ORCID</a>{% endif %}
               </div>
             </div>
-            <div class="col-3">
-            </div>
-            </div>
-              <div class="row d-flex justify-content-center">
-              {%- include '_includes/social.html' %}
-              </div>
-              <div class="row d-flex justify-content-center">
-                {% if page.profile.address %}
-                  <div class="address">
-                  {{ page.profile.address }}
-                  </div>
-                {% endif %}
-              </div>
-              </div>
-            </div>
-          </div>
-          {%- endif %}
-
-          <div class="clearfix">
-            {{ page.content }}
+            {% if page.profile and page.profile.image %}
+            <div class="about-photo">{{ figure(page.profile.image, class="img-fluid rounded", alt=SITE.title, cache_bust=True) }}</div>
+            {% endif %}
           </div>
 
           <!-- News -->
           {% if page.news and SITE.announcements.enabled -%}
-            <hr>
-            <h2 class="home-section-title"><a href="{{ 'news/' | relative_url }}" style="color: inherit;">news</a></h2>
+
+            <h2 class="home-section-title"><a href="{{ 'news/' | relative_url }}" style="color: inherit;"><i class="fas fa-newspaper" aria-hidden="true"></i>News</a></h2>
             {{ news_display(limit=true) }}
+          {%- endif %}
+
+          <!-- Publications -->
+          {% if page.selected_papers -%}
+
+            <h2 class="home-section-title"><a href="{{ 'publications/' | relative_url }}" style="color: inherit;"><i class="fas fa-flask" aria-hidden="true"></i>Selected work</a></h2>
+            {{ pub_list(SITE.publications | selectattr("selected"), nodivide=true) }}
+            <p class="section-more"><a href="{{ 'publications/' | relative_url }}">All publications →</a></p>
           {%- endif %}
 
           <!-- Talks -->
           {% if page.talks -%}
-            <hr>
-            <h2 class="home-section-title"><a href="{{ 'talks/' | relative_url }}" style="color: inherit;">recent & upcoming talks</a></h2>
+
+            <h2 class="home-section-title"><a href="{{ 'talks/' | relative_url }}" style="color: inherit;"><i class="fas fa-person-chalkboard" aria-hidden="true"></i>Recent talks</a></h2>
             {{ talk_list(SITE.data.talks, nodivide=true, limit=true) }}
+            <p class="section-more"><a href="{{ 'talks/' | relative_url }}">All talks →</a></p>
           {%- endif %}
 
           <!-- Latest posts -->
           {% if page.latest_posts and SITE.blog_enabled -%}
-            <hr>
-            <h2 class="home-section-title"><a href="{{ 'posts/' | relative_url }}" style="color: inherit;">latest posts</a></h2>
+
+            <h2 class="home-section-title"><a href="{{ 'posts/' | relative_url }}" style="color: inherit;"><i class="fas fa-pen-nib" aria-hidden="true"></i>latest posts</a></h2>
             {%- include '_includes/latest_posts.html' %}
           {%- endif %}
 
-          <!-- Selected papers -->
-          {% if page.selected_papers -%}
-            <hr>
-            <h2 class="home-section-title"><a href="{{ 'publications/' | relative_url }}" style="color: inherit;">selected publications</a></h2>
-            {{ pub_list(SITE.publications | selectattr("selected"), nodivide=true) }}
-          {%- endif %}
+
       </article>
 </div>
 

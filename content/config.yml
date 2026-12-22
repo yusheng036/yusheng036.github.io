@@ -2,7 +2,7 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: Yu Sheng.Aow # displayed website name
+title: Yu Sheng Aow # displayed website name
 first_name: Yu Sheng
 middle_name:
 last_name: Aow
@@ -32,7 +32,7 @@ highlight_theme_dark: native    # https://github.com/jwarby/jekyll-pygments-them
 # Layout and navigation
 # -----------------------------------------------------------------------------
 
-navbar_fixed: true
+navbar_fixed: false
 footer_fixed: true
 
 # Each dropdown must have a title, nav_order, and children that
@@ -47,7 +47,7 @@ footer_fixed: true
 #       - "[teaching]({filename}/pages/teaching.md)"
 
 # Dimensions
-max_width: 850px
+max_width: 900px
 
 # -----------------------------------------------------------------------------
 # Open Graph & Schema.org
@@ -141,11 +141,11 @@ enable_masonry:             true   # enables automatic project cards arrangement
 enable_math:                true   # enables math typesetting (uses MathJax)
 enable_tooltips:            false  # enables automatic tooltip links generated
                                    # for each section titles on pages and posts
-enable_darkmode:            true # enables switching between light/dark modes
+enable_darkmode:            false # enables switching between light/dark modes
 enable_project_categories:  true   # enables categorization of projects into
                                    # multiple categories
 enable_medium_zoom:         true   # enables image zoom feature (as on medium.com)
-enable_progressbar:         true   # enables a horizontal progress bar linked to the vertical scroll position
+enable_progressbar:         false   # enables a horizontal progress bar linked to the vertical scroll position
 
 # -----------------------------------------------------------------------------
 # Library versions

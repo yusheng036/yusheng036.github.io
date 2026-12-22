@@ -5,9 +5,9 @@
 // Typography
 
 :root {
-  --site-font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --site-font: "Inter", system-ui, sans-serif;
   --site-code-font: "Google Sans Code", monospace;
-  --font-weight-base: 440;
+  --font-weight-base: 400;
 }
 
 body {
@@ -1413,4 +1413,75 @@ display: none;
 
 .social {
   font-size: 2.0rem;
+}
+
+// Academic layout inspired by vivek-bharadwaj.com.
+.navbar.navbar-light .navbar-brand.title { font-family: var(--site-font); font-size: 1.25rem; font-weight: 650; }
+.about-intro { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 2.5rem; align-items: start; margin-bottom: 2.5rem; }
+.about-copy { line-height: 1.7; }
+.about-copy .home-research strong { font-weight: inherit; }
+.about-photo figure { margin: 0; }
+.about-photo img { width: 100%; box-shadow: none; }
+.about-social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-size: .95rem; }
+.home-section-title { margin-top: 2.5rem; margin-bottom: 1.25rem; font-size: 1.5rem; font-weight: 650; }
+.section-more { margin-top: 1rem; font-size: .95rem; }
+.publications ol.bibliography li { margin-bottom: 1.75rem; }
+.publications ol.bibliography li .title { font-size: 1.15rem; line-height: 1.45; }
+.publications .author { margin: .4rem 0; line-height: 1.6; }
+.publications .periodical { font-size: .95rem; }
+.publications ol.bibliography li .links { margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.publications ol.bibliography li .links a.btn { border: 0; padding: 0; color: var(--global-theme-color); font-size: .9rem; }
+footer { border-top: 1px solid var(--global-divider-color); padding: 1.25rem 0; }
+@media (max-width: 575px) {
+  .about-intro { grid-template-columns: 1fr; gap: 1.25rem; }
+  .about-photo { grid-row: 1; width: 170px; }
+}
+
+:root, html[data-theme='dark'] {
+  --global-bg-color: #2d3436;
+  --global-text-color: #f2ece9;
+  --global-text-color-light: rgba(242, 236, 233, .68);
+  --global-theme-color: #e8c87a;
+  --global-hover-color: #d9b25c;
+  --global-divider-color: rgba(242, 236, 233, .16);
+  --global-card-bg-color: #343c3e;
+  --global-code-bg-color: rgba(0, 0, 0, .22);
+}
+body { line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.navbar.navbar-light { background: var(--global-bg-color); border-bottom: 1px solid var(--global-divider-color); box-shadow: none; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.navbar.navbar-light .navbar-nav .nav-item .nav-link { color: var(--global-text-color-light); font-size: .875rem; }
+.navbar.navbar-light .navbar-nav .nav-item.active > .nav-link { color: var(--global-text-color); border-bottom: 1px solid var(--global-theme-color); }
+.about-intro { grid-template-columns: minmax(0, 1fr) 220px; gap: clamp(28px, 5vw, 64px); }
+.home-section-title { border-top: 1px solid var(--global-divider-color); padding-top: 2rem; text-transform: uppercase; font-size: .75rem; letter-spacing: .12em; }
+.home-section-title a { color: var(--global-text-color-light) !important; }
+.publications ol.bibliography li .title a { color: var(--global-text-color); }
+.publications ol.bibliography li .title a:hover { color: var(--global-theme-color); }
+.publications .author, .publications .periodical { color: var(--global-text-color-light); font-size: .875rem; }
+.publications ol.bibliography li .links a.btn { border: 1px solid var(--global-divider-color); border-radius: 4px; padding: 2px 8px; font-size: .75rem; }
+.publications ol.bibliography li .links strong { font-size: .75rem; color: var(--global-theme-color); }
+footer.sticky-bottom { background: transparent; color: var(--global-text-color-light); }
+footer.sticky-bottom .container { font-size: .75rem; }
+.talks h2.talks { display: none; }
+.talks ol.talks { padding: 0; list-style: none; }
+.talks .row { margin-bottom: 1.5rem; }
+.talks .date { font-size: .8rem; color: var(--global-text-color-light); }
+.talks .links a.btn { border-color: var(--global-divider-color); color: var(--global-theme-color); }
+@media (max-width: 575px) { .about-intro { grid-template-columns: 1fr; } }
+
+// Typography and icon proportions from the reference site's masthead and labels.
+.navbar.navbar-light .navbar-brand.site-identity { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; line-height: 1.15; }
+.identity-name { display: flex; flex-direction: column; }
+.identity-icon { flex: none; width: 1.25em; font-size: 2.3em; text-align: center; color: var(--global-theme-color); }
+.home-section-title { text-transform: none; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+.home-section-title a { display: inline-flex; align-items: center; gap: 12px; }
+.home-section-title i { font-size: 11px; color: var(--global-theme-color); }
+.about-social a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.publications ol.bibliography li .title { font-size: 17px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
+.publications .author strong { font-weight: 500; }
+.publications ol.bibliography li .links a.btn { border-radius: 0; padding: 2px 9px; letter-spacing: .04em; color: var(--global-text-color-light); }
+.post-title { font-size: 32px; font-weight: 600; display: flex; align-items: center; gap: 14px; }
+.post-title i { font-size: .8em; color: var(--global-theme-color); }
+@media (max-width: 860px) {
+  .identity-name { flex-direction: row; gap: .3em; }
+  .identity-icon { font-size: 1.15em; }
 }

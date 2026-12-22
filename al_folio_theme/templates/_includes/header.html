@@ -1,20 +1,9 @@
 {% set is_homepage = (output_file == 'index.html') %}
 
 {% set navbar_title %}
-<a class="navbar-brand title font-weight-bold" href="{{ SITEURL }}/">
-  {%- if SITE.title is none -%}
-    {%- if SITE.first_name -%}
-      <span class="font-weight-bold">{{- SITE.first_name -}}&nbsp;</span>
-    {%- endif -%}
-    {%- if SITE.middle_name -%}
-      {{- SITE.middle_name -}}&nbsp;
-    {%- endif -%}
-    {%- if SITE.last_name -%}
-      {{- SITE.last_name -}}
-    {%- endif -%}
-  {%- else -%}
-    {{- SITE.title -}}
-  {%- endif -%}
+<a class="navbar-brand title site-identity" href="{{ SITEURL }}/">
+  <i class="identity-icon fas fa-crow" aria-hidden="true" data-icons="cow hippo otter frog fish-fins shrimp crow dove kiwi-bird"></i>
+  <span class="identity-name"><span>{{ SITE.first_name }}</span><span>{{ SITE.last_name }}</span></span>
 </a>
 {% endset%}
 
@@ -23,9 +12,7 @@
       <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if SITE.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}">
         <div class="container">
           <div class="desktop">
-          {% if not is_homepage -%}
           {{ navbar_title }}
-          {% endif %}
           </div>
           <div class="mobile">
           {{ navbar_title }}
@@ -42,7 +29,7 @@
             <ul class="navbar-nav ml-auto flex-nowrap">
 
 
-              {% set about_title = "about" %}
+              {% set about_title = "About" %}
 
               <!-- About -->
               <li class="nav-item {% if is_homepage %}active{% endif %}">
@@ -69,7 +56,7 @@
               {% set p = tup[2] %}
               {%- if tup[1] == "dropdown" -%}
               <li class="nav-item dropdown {% if page.title == p.title %}active{% endif %}">
-                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ p.title }}
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ p.title | capitalize }}
                 </a>
                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
                   {%- for child in p.children -%}
@@ -83,7 +70,7 @@
               </li>
               {%- else %}
               <li class="nav-item {% if page.title == p.title %}active{% endif %}">
-                <a class="nav-link" href="{{ p.url | relative_url }}">{{ p.title }}
+                <a class="nav-link" href="{{ p.url | relative_url }}">{{ p.title | capitalize }}
                   {%- if page.title == p.title -%}
                   <span class="sr-only">(current)</span>
                   {%- endif -%}
@@ -105,61 +92,6 @@
           </div>
         </div>
       </nav>
-      {% if is_homepage %}
-      <script>
-        const animateTerminalTitle = (title) => {
-          if (!title || title.dataset.typed === 'true') {
-            return;
-          }
-
-          const fullText = title.textContent.replace(/\s+/g, ' ').trim();
-          if (!fullText) {
-            return;
-          }
-
-          const isProfileTitle = title.classList.contains('animated-profile-title');
-          title.dataset.typed = 'true';
-
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            title.textContent = isProfileTitle ? `> ${fullText}` : fullText;
-            return;
-          }
-
-          title.textContent = '';
-          if (isProfileTitle) {
-            const prompt = document.createElement('span');
-            prompt.className = 'terminal-prompt';
-            prompt.textContent = '>';
-            title.append(prompt);
-          }
-          const typedText = document.createElement('span');
-          typedText.className = 'terminal-text';
-          const cursor = document.createElement('span');
-          cursor.className = 'terminal-cursor';
-          cursor.setAttribute('aria-hidden', 'true');
-          title.append(typedText, cursor);
-
-          let index = 0;
-          const typeNext = () => {
-            if (index < fullText.length) {
-              typedText.textContent += fullText[index];
-              index += 1;
-              window.setTimeout(typeNext, 90);
-            } else {
-              cursor.classList.add('hidden');
-            }
-          };
-
-          typeNext();
-        };
-
-        window.addEventListener('load', () => {
-          document
-            .querySelectorAll('.navbar-brand.title, .animated-profile-title')
-            .forEach(animateTerminalTitle);
-        });
-      </script>
-      {% endif %}
 {% if SITE.enable_progressbar %}
       <!-- Scrolling Progress Bar -->
       <progress id="progress" value="0">
@@ -169,3 +101,5 @@
       </progress>
 {%- endif %}
     </header>
+
+<script src="{{ 'theme/assets/js/identity-icon.js' | relative_url }}" defer></script>
