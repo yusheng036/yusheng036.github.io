@@ -1,5 +1,5 @@
 {% set footer_content %}
-        &copy; Copyright {{ SITE.time | strftime('%Y') }} {{ SITE.first_name }} {{ SITE.middle_name or ""}} {{ SITE.last_name }}. {{ SITE.footer_text or ""}}&nbsp;
+        &copy; Copyright {{ SITE.time | strftime('%Y') }} {{ SITE.title or (SITE.first_name ~ " " ~ SITE.last_name) }}. {{ SITE.footer_text or ""}}&nbsp;
         {%- if SITE.impressum_path -%}
         <a href="{{ SITE.url }}{{ SITE.baseurl }}{{ SITE.impressum_path }}">Impressum</a>.
         {%- endif -%}

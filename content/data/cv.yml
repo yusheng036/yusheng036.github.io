@@ -2,7 +2,7 @@
   type: map
   contents:
     - name: Name
-      value: Yu Sheng Aow
+      value: Yu Sheng.Aow
     - name: Interests
       value: High-Performance Computing, Sparse Tensors, Array Programming, Query Optimization, Programming Language
     - name: Skills
