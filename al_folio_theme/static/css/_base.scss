@@ -1421,7 +1421,15 @@ display: none;
 .about-copy { line-height: 1.7; }
 .about-copy .home-research strong { font-weight: inherit; }
 .about-photo figure { margin: 0; }
-.about-photo img { width: 100%; box-shadow: none; }
+.about-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 4px;
+  box-shadow: none;
+}
 .about-social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-size: .95rem; }
 .home-section-title { margin-top: 2.5rem; margin-bottom: 1.25rem; font-size: 1.5rem; font-weight: 650; }
 .section-more { margin-top: 1rem; font-size: .95rem; }
@@ -1470,7 +1478,7 @@ footer.sticky-bottom .container { font-size: .75rem; }
 
 // Typography and icon proportions from the reference site's masthead and labels.
 .navbar.navbar-light .navbar-brand.site-identity { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; line-height: 1.15; }
-.identity-name { display: flex; flex-direction: column; }
+.identity-name { display: block; text-align: left; font-weight: 600; line-height: 1.15; }
 .identity-icon { flex: none; width: 1.25em; font-size: 2.3em; text-align: center; color: var(--global-theme-color); }
 .home-section-title { text-transform: none; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
 .home-section-title a { display: inline-flex; align-items: center; gap: 12px; }
@@ -1482,6 +1490,182 @@ footer.sticky-bottom .container { font-size: .75rem; }
 .post-title { font-size: 32px; font-weight: 600; display: flex; align-items: center; gap: 14px; }
 .post-title i { font-size: .8em; color: var(--global-theme-color); }
 @media (max-width: 860px) {
-  .identity-name { flex-direction: row; gap: .3em; }
-  .identity-icon { font-size: 1.15em; }
+  .identity-name { flex-direction: column; gap: 0; }
+  .identity-icon { font-size: 2.3em; }
 }
+
+// Align the identity symbol with the surname on the second line.
+.navbar.navbar-light .navbar-brand.site-identity { align-items: flex-end; }
+.site-identity .identity-icon { font-size: 1.15em; line-height: 1; margin-bottom: .05em; }
+
+.navbar.navbar-light .navbar-brand.site-identity {
+  display: grid;
+  grid-template-columns: 2.875em auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 0;
+  align-items: center;
+  text-align: left;
+}
+.site-identity .identity-first { grid-column: 2; grid-row: 1; }
+.site-identity .identity-last { grid-column: 2; grid-row: 2; }
+.site-identity .identity-icon {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  font-size: 2.3em;
+  width: 1.25em;
+  margin: 0;
+  line-height: 1;
+}
+
+// Match the reference masthead's gold identity symbol.
+.navbar.navbar-light .site-identity .identity-icon {
+  color: #e8c87a;
+}
+
+// Compact, neutral biography and profile links.
+.about-copy { line-height: 1.6; }
+.about-copy p { margin: 0 0 16px; }
+.about-copy a, .about-social a { color: var(--global-text-color); }
+.about-copy a:hover { color: var(--global-text-color); text-decoration: underline; }
+.about-copy .home-email { margin: 8px 0 10px; font-size: 14px; color: var(--global-text-color-light); }
+.about-copy .home-email code { font: inherit; background: none; padding: 0; color: inherit; }
+.about-copy .home-email i { width: 1.1em; margin-right: 6px; }
+.about-social { gap: 8px 20px; margin-top: 0; }
+.about-social a, .about-social i { color: var(--global-text-color-light); }
+
+.about-copy p a {
+  color: #e8c87a;
+  text-decoration: none;
+}
+.about-copy p a:hover {
+  color: #d9b25c;
+  text-decoration: none;
+}
+
+.publications ol.bibliography li .links .publication-venue {
+  border: 1px solid var(--global-divider-color);
+  padding: 2px 9px;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+}
+
+.written-cv { font-size: 14px; }
+.cv-header { position: relative; margin-bottom: 1.5rem; }
+.cv-header p { color: var(--global-text-color-light); margin-top: 1rem; }
+.cv-download { display: inline-flex; align-items: center; gap: 8px; margin-top: .5rem; }
+.cv-jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 2rem; font-size: 13px; }
+.cv-section { border-top: 1px solid var(--global-divider-color); padding-top: 1.75rem; margin-top: 2rem; scroll-margin-top: 100px; }
+.cv-section h2 { font-size: 20px; font-weight: 600; margin-bottom: 1.5rem; }
+.cv-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; margin-bottom: 1.75rem; }
+.cv-date { font-size: 13px; color: var(--global-text-color-light); }
+.cv-row h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+.cv-institution { color: var(--global-text-color-light); margin-bottom: 8px; }
+.cv-row ul { padding-left: 18px; margin: 0; }
+.cv-row li { margin-bottom: 6px; }
+.cv-skills dt { font-weight: 600; }
+.cv-skills dd { color: var(--global-text-color-light); margin-bottom: 12px; }
+@media (max-width: 575px) { .cv-row { grid-template-columns: 1fr; gap: 6px; } }
+
+// Match the reference CV's Inter typography, quiet jump links, and open bullets.
+.written-cv { font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+.cv-jump { font-size: 13px; gap: 8px 18px; }
+.cv-jump a { color: var(--global-text-color-light); text-decoration: none; }
+.cv-jump a:hover { color: var(--global-theme-color); }
+.written-cv .cv-section h2 { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--global-text-color-light); }
+.written-cv .cv-section h2 i { font-size: 11px; color: var(--global-theme-color); }
+.written-cv .cv-section h3 { font-size: 16px; line-height: 1.3; font-weight: 600; margin: 0; }
+.written-cv .cv-institution { font-size: 14px; margin: 2px 0 0; }
+.written-cv .cv-date { font-size: 13px; }
+.written-cv .cv-row ul { list-style-type: circle; margin: 10px 0 0; padding-left: 18px; font-size: 15px; }
+.written-cv .cv-row li { color: var(--global-text-color-light); margin-bottom: 0; }
+.written-cv .cv-row p, .written-cv .cv-skills { font-size: 15px; }
+
+.written-cv .cv-row ul.cv-papers { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+.written-cv .cv-papers strong { font-weight: 600; }
+
+.written-cv .cv-papers a, .written-cv .cv-papers a:hover { color: inherit; }
+
+.written-cv .cv-title-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.written-cv .cv-title-row .post-title { margin: 0; }
+.written-cv .cv-download { border: 1px solid var(--global-divider-color); padding: 6px 12px; margin: 0 0 0 auto; font-size: 12px; letter-spacing: .04em; color: var(--global-text-color-light); text-decoration: none; }
+.written-cv .cv-download:hover { border-color: var(--global-theme-color); color: var(--global-theme-color); }
+
+.written-cv .cv-download { color: #e8c87a; border-color: #e8c87a; }
+.written-cv .cv-download i { color: inherit; }
+
+.news .news-rows { list-style: none; padding: 0; margin: 0; }
+.news .news-rows > li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 8px 0; }
+.news .news-rows > li:first-child { padding-top: 0; }
+.news .news-rows time { font-size: 13px; font-weight: 400; color: var(--global-text-color-light); font-variant-numeric: tabular-nums; }
+.news .news-rows p { font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--global-text-color); margin: 0; }
+.news .news-rows a { color: #f4e4b8; }
+.news .news-rows a:hover { color: #d9b25c; }
+@media (max-width: 560px) { .news .news-rows > li { grid-template-columns: 1fr; gap: 2px; } }
+
+.written-cv .cv-header .cv-updated { font-size: 13px; color: var(--global-text-color-light); margin: 2px 0 0; }
+
+.written-cv .cv-header { margin-bottom: 14px; }
+.written-cv .cv-header > p { margin: 4px 0 0; font-size: 16px; }
+.written-cv .cv-header > .cv-updated { margin: 2px 0 0; font-size: 13px; }
+.written-cv .cv-jump { margin-top: 0; margin-bottom: 0; gap: 6px 18px; }
+
+.identity-icon.pop-in { animation: identity-pop-in 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.identity-icon.wink-out { animation: identity-wink-out 300ms ease-in both; }
+@keyframes identity-pop-in {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes identity-wink-out {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-icon.pop-in, .identity-icon.wink-out { animation: none; }
+}
+
+.written-cv .cv-row ul.cv-plain-description { list-style: none; padding-left: 0; margin-top: 6px; }
+
+.written-cv .cv-organization { font-weight: 400; color: var(--global-text-color-light); }
+
+.written-cv .cv-organization { font-size: 15px; letter-spacing: .01em; line-height: 1.5; }
+
+.written-cv .cv-organization {
+  letter-spacing: normal;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-synthesis: none;
+}
+
+.written-cv .cv-papers em { font-weight: 400; color: inherit; }
+
+.talk-list > ul { list-style: none; margin: 22px 0 0; padding: 0; }
+.talk-entry { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--global-divider-color); }
+.talk-entry:first-child { padding-top: 0; }
+.talk-entry:last-child { border-bottom: none; }
+.talk-entry time { font-size: 13px; color: var(--global-text-color-light); }
+.talk-entry h3 { font-size: 17px; line-height: 1.35; font-weight: 600; margin: 0 0 6px; }
+.talk-entry .talk-venue { font-size: 14px; color: var(--global-text-color-light); margin: 0; }
+.talk-entry .talk-venue a { color: #f4e4b8; }
+.talk-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.talk-tags a { border: 1px solid var(--global-divider-color); padding: 2px 9px; font-size: 12px; letter-spacing: .04em; color: var(--global-text-color-light); text-decoration: none; }
+.talk-tags a:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
+@media (max-width: 560px) { .talk-entry { grid-template-columns: 1fr; gap: 2px; } }
+
+// Match section and entry spacing in the reference CV source.
+.written-cv .cv-section {
+  margin-top: 0;
+  padding: clamp(36px, 5vw, 56px) 0;
+}
+.written-cv .cv-section h2 { margin: 0 0 22px; }
+.written-cv .cv-row { column-gap: 20px; margin-bottom: 0; padding: 16px 0; }
+.written-cv .cv-section h2 + .cv-row { padding-top: 0; }
+.written-cv .cv-row:last-child { padding-bottom: 0; }
+.written-cv .cv-row ul { margin-top: 6px; }
+.written-cv .cv-row ul.cv-papers { margin-top: 0; }
+.written-cv .cv-jump { padding-bottom: 32px; }
+@media (max-width: 560px) { .written-cv .cv-row { row-gap: 2px; } }

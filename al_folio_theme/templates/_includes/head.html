@@ -28,7 +28,7 @@
     <link rel="shortcut icon" href="{{ ('theme/assets/img/' ~ SITE.icon) | absolute_url }}"/>
     {% endif %}
 
-    {% assets filters="libsass,cssmin", output="css/main.css", "css/main.scss" %}
+    {% assets filters="libsass,cssmin", output="css/main.css", depends="css/_*.scss", "css/main.scss" %}
     <link rel="stylesheet" href="{{ASSET_URL | absolute_url}}">
     {% endassets %}
     <link rel="canonical" href="{{ page.url.replace('index.html','') | absolute_url }}">

@@ -1,97 +1,45 @@
 {% extends "default.html" %}
-
-{% from "_includes/cv/list.html" import list_element with context %}
-{% from "_includes/cv/list_groups.html" import list_groups with context %}
-{% from "_includes/cv/map.html" import map with context %}
-{% from "_includes/cv/nested_list.html" import nested_list with context %}
-{% from "_includes/cv/time_table.html" import time_table with context %}
-
-{% from "_includes/resume/basics.html" import basics with context %}
-{% from "_includes/resume/awards.html" import awards with context %}
-{% from "_includes/resume/certificates.html" import certificates with context %}
-{% from "_includes/resume/education.html" import education with context %}
-{% from "_includes/resume/interests.html" import interests with context %}
-{% from "_includes/resume/languages.html" import languages with context %}
-{% from "_includes/resume/projects.html" import projects with context %}
-{% from "_includes/resume/publications.html" import publications with context %}
-{% from "_includes/resume/references.html" import references with context %}
-{% from "_includes/resume/skills.html" import skills with context %}
-{% from "_includes/resume/volunteer.html" import volunteer with context %}
-{% from "_includes/resume/work.html" import work with context %}
-
 {% block content %}
-{% if not SITE.data.resume %}
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title font-weight-bold">{{ page.title }} {% if page.cv_pdf %}<a href="{{ page.cv_pdf | bust_file_cache | relative_url}}" target="_blank" rel="noopener noreferrer" class="float-right"><i class="fas fa-file-pdf"></i></a>{% endif %}</h1>
-      {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
+{% set labels = {'Research Experience': 'Research', 'Industry Experience': 'Industry', 'Research Interests': 'Interests', 'Selected Coursework': 'Coursework', 'Selected talks': 'Talks', 'Teaching Experience': 'Teaching', 'Volunteer Experience': 'Volunteering', 'Technical Skills': 'Skills'} %}
+{% set icons = {'Selected Coursework': 'book-open', 'Education': 'building-columns', 'Experience': 'briefcase', 'Research Experience': 'briefcase', 'Industry Experience': 'briefcase', 'Publications': 'flask', 'Teaching Experience': 'graduation-cap', 'Selected talks': 'person-chalkboard', 'Volunteer Experience': 'hand-holding-heart', 'Projects': 'code', 'Technical Skills': 'screwdriver-wrench', 'Research Interests': 'lightbulb'} %}
+<div class="written-cv">
+  <header class="cv-header">
+    <div class="cv-title-row">
+    <h1 class="post-title">CV</h1>
+    <a class="cv-download" href="{{ page.cv_pdf | bust_file_cache | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download PDF</a>
+    </div>
+    <p>{{ page.description }}</p>
+    {% if page.updated %}<p class="cv-updated">{{ page.updated }}</p>{% endif %}
   </header>
-
-  <article>
-    <div class="cv">
-      {% for entry in SITE.data.cv %}
-        <a class="anchor" id="{{ entry.title }}"></a>
-        <div class="card mt-3 p-3">
-          <h3 class="card-title font-weight-bold">{{ entry.title }}</h3>
-          <div>
-          {% if entry.type == "list" %}
-            {{ list_element(entry) }}
-          {% elif entry.type == "map" %}
-            {{ map(entry) }}
-          {% elif entry.type == "time_table" %}
-            {{ time_table(entry) }}
-          {% elif entry.type == "nested_list" %}
-            {{ nested_list(entry) }}
-          {% elif entry.type == "list_groups" %}
-            {{ list_groups(entry) }}
-          {% else %}
-            {{ entry.contents }}
-          {% endif %}
-          </div>
-        </div>
-      {% endfor %}
+  <nav class="cv-jump" aria-label="CV sections">
+    {% for section in SITE.data.cv %}<a href="#{{ section.title | slugify }}">{{ labels.get(section.title, section.title) }}</a>{% endfor %}
+  </nav>
+  {% for section in SITE.data.cv %}
+  <section class="cv-section" id="{{ section.title | slugify }}">
+    <h2><i class="fas fa-{{ icons.get(section.title, 'file-lines') }}" aria-hidden="true"></i>{{ section.title }}</h2>
+    {% if section.type == 'timeline' %}
+    {% for item in section.contents %}
+    <div class="cv-row">
+      <div class="cv-date">{{ item.year }}</div>
+      <div>{% if section.title in ['Experience', 'Research Experience', 'Industry Experience'] %}
+        <h3>{{ item.institution }}</h3><p class="cv-institution">{{ item.title }}</p>
+        {% elif section.title in ['Teaching Experience', 'Volunteer Experience'] %}
+        <h3>{{ item.title }}<span class="cv-organization"> — {{ item.institution }}</span></h3>
+        {% else %}{% if item.title %}<h3>{% if section.title == 'Volunteer Experience' and ', ' in item.title %}{{ item.title.split(', ', 1)[0] }}<span class="cv-organization">, {{ item.title.split(', ', 1)[1] }}</span>{% else %}{{ item.title }}{% endif %}</h3>{% endif %}{% if item.institution %}<p class="cv-institution">{{ item.institution }}</p>{% endif %}{% endif %}
+        {% if item.description %}<ul{% if section.plain_description %} class="cv-plain-description"{% endif %}>{% for detail in item.description %}<li>{{ detail }}</li>{% endfor %}</ul>{% endif %}
       </div>
-  </article>
-</div>
-{% else %}
-<div class="post">
-
-  <header class="post-header">
-    <h1 class="post-title font-weight-bold">{{ page.title }} {% if page.cv_pdf %}<a href="{{'assets/pdf/' ~ page.cv_pdf  | relative_url}}" target="_blank" rel="noopener noreferrer" class="float-right"><i class="fas fa-file-pdf"></i></a>{% endif %}</h1>
-    {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
-  </header>
-
-  <h4>Table of contents</h4>
-  <ul class="timeline">
-  {% for entry in SITE.data.resume if not
-    ((SITE.jsonresume and SITE.jsonresume.size > 0 and entry[0] not in SITE.jsonresume) or
-    entry[0] == "meta" or entry[1].size == 0)%}
-     
-    <li><a href="#{{ entry[0] }}"><span class="badge-toc">{{ entry[0] | capitalize }}</span></a></li>
+    </div>
+    {% endfor %}
+    {% elif section.type == 'publications' %}
+    <div class="cv-row"><div class="cv-date">Preprints</div><ul class="cv-papers">
+    {% for paper in SITE.publications %}
+      <li>{% for author in paper.author_array %}{% if author.is_self %}<strong>{% endif %}{% for part in author.first.split() %}{{ part[0] }}.{% endfor %} {{ author.last }}{% if author.is_self %}</strong>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}. {{ paper.title }}. <em>arXiv:{{ paper.eprint }}</em>, {{ paper.year }}.</li>
+    {% endfor %}
+    </ul></div>
+    {% elif section.type == 'map' %}
+    <dl class="cv-skills">{% for item in section.contents %}<dt>{{ item.name }}</dt><dd>{{ item.value }}</dd>{% endfor %}</dl>
+    {% else %}<p>{{ section.contents }}</p>{% endif %}
+  </section>
   {% endfor %}
-  </ul>
-
-  <article>
-    <div class="cv">
-      {% for data in SITE.data.resume if not
-        ((SITE.jsonresume and SITE.jsonresume.size > 0 and data[0] not in SITE.jsonresume)
-        or data[0] == "meta" or data[1].size == 0 ) %}
-        <a class="anchor" id="{{ data[0] }}"></a>
-        <div class="card mt-3 p-3">
-          <h3 class="card-title font-weight-bold">{{ data[0] | capitalize }}</h3>
-          <div>
-            {% set dtype = data[0] %}
-            {% set data = data[1] %}
-            {% if dtype == "basics" %}
-              {{ basics(data) }}
-            {% else %}
-              Unrecognized CV type {{dtype}}.
-            {% endif %}
-          </div>
-        </div>
-      {% endfor %}
-      </div>
-  </article>
 </div>
-{% endif %}
 {% endblock %}

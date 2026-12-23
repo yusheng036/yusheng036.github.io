@@ -1,54 +1,77 @@
-- title: General Information
-  type: map
-  contents:
-    - name: Name
-      value: Yu Sheng Aow
-    - name: Interests
-      value: High-Performance Computing, Sparse Tensors, Array Programming, Query Optimization, Programming Language
-    - name: Skills
-      value: Python, C/C++, Assembly, Java, Julia, OCaml, MLIR
-
 - title: Education
-  type: time_table
+  type: timeline
   contents:
-    - title: B.A., College of Arts and Science
-      institution: Boston University
-      year: 2024 - 2027
-      description:
-        - "Major: Computer Science"
-        - "Cumulative GPA: 3.41/4.00"
-        - "Major GPA: 3.63/4.00"
-
+  - year: Expected May 2027
+    title: B.A. in Computer Science
+    institution: Boston University
+    description:
+    - 'GPA: 3.41/4.0; Major GPA: 3.63/4.0.'
+    - 'Dean’s List: Fall 2025, Spring 2026.'
 - title: Experience
-  type: time_table
+  type: timeline
   contents:
-    - title: Undergraduate Researcher
-      institution: Boston University
-      year: "June 2025-Now"
-      description:
-        - "Mentors: Prof. Willow Ahrens, Prof. Kyle Deeds"
-        - "Focus: Research on Finch and Galley for Sparse Tensor Programming and Query Optimization in collaboration with Georgia Tech College of Computing and MIT CSAIL"
-
-    - title: Open Source Engineer Internship
-      institution: Quansight PBC
-      year: "Summer 2026"
-      description:
-        - "Mentors: Mateusz Sokol"
-        - "Focus: Research on integration of MLIR into a sparse tensor algebra compiler"
-
-    - title: Undergraduate Researcher
-      institution: Boston University
-      year: "Jan 2026-<br>Jun 2026"
-      description:
-        - "Mentors: Prof. Boqing Gong"
-        - "Focus: Camera Motion Understanding for Vision-Language Models (VLMs)"
-
-- title: Publication and Talks
-  contents: See links in the navigation bar.
-
-- title: Awards
-  type: time_table
+  - year: Jun 2025 – Present
+    title: Undergraduate Research Assistant
+    institution: BU Massive Data, Algorithms, and Systems Group (MIDAS)
+    description:
+    - Research on sparse tensor programming, MLIR compiler backends, parallel execution, and cardinality estimation
+      for query optimization.
+    - Mentored by Prof. Kyle Deeds and Prof. Willow Ahrens.
+  - year: Summer 2026
+    title: Open-Source Engineer Intern
+    institution: Quansight PBC
+    description:
+    - Developed Finch’s MLIR backend for sparse tensor compilation.
+    - Mentored by Mateusz Sokol.
+  - year: Jan – Jun 2026
+    title: Undergraduate Research Assistant
+    institution: BU Image and Video Computing Group (IVC)
+    description:
+    - Researched camera motion understanding and fine-tuning of vision-language models.
+    - Mentored by Prof. Boqing Gong.
+- title: Publications
+  type: publications
+  contents: []
+- title: Selected talks
+  type: timeline
   contents:
-    - year: "Fall 25,<br>Spring 26"
-      elements:
-        - Dean’s List in College of Arts and Sciences
+  - year: Sep 2026
+    title: Building an MLIR Backend for Finch
+    institution: Quansight Internship Talk
+    description: []
+  plain_description: true
+- title: Teaching Experience
+  type: timeline
+  contents:
+  - year: Jan – Aug 2025
+    title: Swimming Instructor
+    institution: Boston University Fitness & Recreation Center (FitRec)
+    description:
+    - Taught swimming and water safety to children and adults, and led camp activities.
+  plain_description: true
+- title: Volunteer Experience
+  type: timeline
+  contents:
+  - year: Oct 2024 – May 2026
+    title: Volunteer Veterinary Assistant
+    institution: The Cat Connection
+    description:
+    - Supported weekly cat shelter care, cleaning, and preventive treatments.
+  - year: Sep 2025
+    title: Event Coordinator
+    institution: Let’s Save The Strays International
+    description:
+    - Helped run a fundraiser that raised over $25,000 for street dogs in Myanmar.
+  plain_description: true
+- title: Selected Coursework
+  type: timeline
+  contents:
+  - year: Undergraduate
+    title: ''
+    institution: ''
+    description:
+    - 'CS 599: The Theory and Practice of Tractable Programming'
+    - 'CS 320: Concepts of Programming Languages'
+    - 'CS 330: Analysis of Algorithms'
+    - 'CS 210: Computer Systems'
+    - 'CS 506: Data Science Tools and Applications'

@@ -32,7 +32,7 @@
           {% if page.selected_papers -%}
 
             <h2 class="home-section-title"><a href="{{ 'publications/' | relative_url }}" style="color: inherit;"><i class="fas fa-flask" aria-hidden="true"></i>Selected work</a></h2>
-            {{ pub_list(SITE.publications | selectattr("selected"), nodivide=true) }}
+            {{ pub_list(SITE.publications | selectattr("selected"), nodivide=true, show_bibtex=false) }}
             <p class="section-more"><a href="{{ 'publications/' | relative_url }}">All publications →</a></p>
           {%- endif %}
 
